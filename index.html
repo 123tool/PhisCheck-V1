@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhisCheck - Phising Monitor Console</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts: JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#050505] text-[#33ff33] font-mono p-4 md:p-8 min-h-screen selection:bg-[#33ff33] selection:text-black">
+
+    <!-- Scanline overlay effect -->
+    <div class="scanlines fixed inset-0 pointer-events-none z-50"></div>
+
+    <div class="max-w-6xl mx-auto border border-[#33ff33]/30 bg-[#0a0a0a] shadow-[0_0_20px_rgba(51,255,51,0.15)] rounded-md overflow-hidden">
+        
+        <!-- Terminal Header Bar -->
+        <div class="bg-[#111] border-b border-[#33ff33]/30 px-4 py-2 flex justify-between items-center text-xs text-[#33ff33]/70">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+                <span class="ml-2 font-bold tracking-wider">PHISING MONITOR v1.0.0</span>
+            </div>
+            <div id="terminal-clock">SYS_STATUS: ACTIVE</div>
+        </div>
+
+        <!-- Main Terminal Body -->
+        <div class="p-4 md:p-6 space-y-6">
+            
+            <!-- ASCII ART LOGO (PhisCheck) -->
+            <pre class="text-[10px] md:text-sm leading-none text-[#33ff33] font-bold overflow-x-auto whitespace-pre custom-scrollbar text-shadow-glow">
+ _____  _     _       _____ _               _     
+|  __ \| |   (_)     / ____| |             | |    
+| |__) | |__  _  ___| |    | |__   ___  ___| | __ 
+|  ___/| '_ \| |/ __| |    | '_ \ / _ \/ __| |/ / 
+| |    | | | | | \__ \ |____| | | |  __/ (__|   &lt;  
+|_|    |_| |_|_||___/\_____|_| |_|\___|\___|_|\_\ 
+                                                  
+ [ PHISING MONITOR CONSOLE // SECURE INTERFACE ]
+            </pre>
+
+            <!-- Grid Konten: Status & Logs -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Panel Kiri: Live Statistics -->
+                <div class="lg:col-span-1 border border-[#33ff33]/20 bg-[#0d0d0d] p-4 rounded space-y-4">
+                    <h2 class="text-sm font-bold uppercase tracking-widest border-b border-[#33ff33]/20 pb-2 flex items-center gap-2">
+                        <span class="animate-pulse text-red-500">●</span> System Metrics
+                    </h2>
+                    
+                    <div class="space-y-3 text-xs">
+                        <div class="flex justify-between border-b border-[#33ff33]/10 pb-1">
+                            <span class="text-[#33ff33]/60">MONITORED_DOMAINS:</span>
+                            <span class="font-bold text-white" id="stat-domains">1,420</span>
+                        </div>
+                        <div class="flex justify-between border-b border-[#33ff33]/10 pb-1">
+                            <span class="text-[#33ff33]/60">ACTIVE_THREATS:</span>
+                            <span class="font-bold text-red-500 animate-pulse" id="stat-threats">42</span>
+                        </div>
+                        <div class="flex justify-between border-b border-[#33ff33]/10 pb-1">
+                            <span class="text-[#33ff33]/60">ANALYZED_LINKS:</span>
+                            <span class="font-bold text-[#33ff33]" id="stat-links">84,912</span>
+                        </div>
+                        <div class="flex justify-between border-b border-[#33ff33]/10 pb-1">
+                            <span class="text-[#33ff33]/60">NETWORK_LOAD:</span>
+                            <span class="font-bold text-yellow-500" id="stat-load">24.5 Mbps</span>
+                        </div>
+                    </div>
+
+                    <!-- Mini Hardware Graph Placeholder -->
+                    <div class="pt-2">
+                        <div class="text-[10px] text-[#33ff33]/40 mb-1">CPU_USAGE_FLOW</div>
+                        <div class="w-full bg-[#151515] h-8 border border-[#33ff33]/10 relative overflow-hidden flex items-end p-0.5 gap-0.5" id="graph-container">
+                            <!-- Bars will be injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Kanan: Live Terminal Feed -->
+                <div class="lg:col-span-2 border border-[#33ff33]/20 bg-[#0d0d0d] p-4 rounded flex flex-col h-[350px]">
+                    <h2 class="text-sm font-bold uppercase tracking-widest border-b border-[#33ff33]/20 pb-2 flex justify-between items-center">
+                        <span>🛰️ Live Detection Feed</span>
+                        <span class="text-[10px] bg-[#33ff33]/10 text-[#33ff33] px-2 py-0.5 rounded animate-pulse">STREAMING</span>
+                    </h2>
+                    
+                    <!-- Terminal Output Log -->
+                    <div id="terminal-log" class="flex-1 overflow-y-auto font-mono text-xs space-y-2 mt-3 pr-2 custom-scrollbar">
+                        <!-- Logs dynamically loaded by script.js -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Panel Bawah: Control & Quick Command Input -->
+            <div class="border border-[#33ff33]/20 bg-[#0d0d0d] p-4 rounded text-xs space-y-3">
+                <div class="flex items-center gap-2 text-[#33ff33]/60">
+                    <span>[root@phischeck_monitor ~]#</span>
+                    <input type="text" id="terminal-input" placeholder="Type 'help' or enter domain to analyze..." class="flex-1 bg-transparent border-none outline-none text-[#33ff33] placeholder-[#33ff33]/30 caret-[#33ff33] font-mono focus:ring-0 w-full" autofocus autocomplete="off">
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
