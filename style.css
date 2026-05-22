@@ -1,0 +1,56 @@
+/* Custom Glow & Terminal Hack Effects */
+
+body {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Efek Text Glow Hijau */
+.text-shadow-glow {
+    text-shadow: 0 0 8px rgba(51, 255, 51, 0.6);
+}
+
+/* Efek Layar Kaca Tabung (CRT Scanlines) */
+.scanlines {
+    background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 100;
+    opacity: 0.15;
+    background-repeat: repeat;
+}
+
+/* Modifikasi Scrollbar agar menyatu dengan tema hacker */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(51, 255, 51, 0.2);
+    border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(51, 255, 51, 0.5);
+}
+
+/* Klasifikasi Log Feed */
+.log-entry {
+    animation: fadeIn 0.2s ease-out forwards;
+}
+
+.log-info { color: #33ff33; }
+.log-warning { color: #ffb300; text-shadow: 0 0 5px rgba(255,179,0,0.3); }
+.log-danger { color: #ff3333; font-weight: bold; text-shadow: 0 0 8px rgba(255,51,51,0.5); }
+.log-success { color: #00e5ff; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(2px); }
+    to { opacity: 1; transform: translateY(0); }
+}
